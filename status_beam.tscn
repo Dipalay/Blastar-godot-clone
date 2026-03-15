@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bsbovj2tt6rc7"]
+
+[ext_resource type="Script" uid="uid://bsbob413lljnx" path="res://status_beam.gd" id="1_beam"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_beam"]
+radius = 25.0
+
+[node name="StatusBeam" type="Area2D" unique_id=1282518723]
+collision_layer = 8
+script = ExtResource("1_beam")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=320388590]
+shape = SubResource("CircleShape2D_beam")
+
+[node name="Diamond" type="ColorRect" parent="." unique_id=1790084073]
+offset_top = -14.0
+offset_right = 20.0
+offset_bottom = 6.0
+rotation = 0.785398
+color = Color(1, 0.4, 0.1, 1)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

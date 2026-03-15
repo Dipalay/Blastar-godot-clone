@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dmao1b8m13x3p"]
+
+[ext_resource type="Script" uid="uid://b52bqqyiej0xo" path="res://bullet.gd" id="1_v7oki"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v7oki"]
+size = Vector2(6, 12)
+
+[node name="Rocket" type="Area2D"]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_v7oki")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_v7oki")
+
+[node name="Trail" type="ColorRect" parent="."]
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 6.0
+color = Color(1, 0.9, 0.3, 1)
+
+[node name="Tip" type="ColorRect" parent="."]
+offset_left = -3.0
+offset_top = -6.0
+offset_right = 3.0
+offset_bottom = -2.0
+color = Color(1, 1, 0.8, 1)

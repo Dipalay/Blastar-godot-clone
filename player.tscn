@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cbwgltqn2lk2p"]
+
+[ext_resource type="Script" uid="uid://dolfh37c7dtdg" path="res://player.gd" id="1_4flbx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(30, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hitbox"]
+
+[node name="Player" type="CharacterBody2D" unique_id=176598063]
+collision_mask = 0
+script = ExtResource("1_4flbx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1322049564]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Body" type="ColorRect" parent="." unique_id=1744437519]
+offset_left = -15.0
+offset_top = -10.0
+offset_right = 15.0
+offset_bottom = 15.0
+color = Color(0.3, 0.7, 1, 1)
+
+[node name="Nose" type="ColorRect" parent="." unique_id=1497406760]
+offset_left = -6.0
+offset_top = -20.0
+offset_right = 6.0
+offset_bottom = -10.0
+color = Color(0.5, 0.85, 1, 1)
+
+[node name="LeftWing" type="ColorRect" parent="." unique_id=665458642]
+offset_left = -22.0
+offset_top = 5.0
+offset_right = -15.0
+offset_bottom = 15.0
+color = Color(0.2, 0.5, 0.9, 1)
+
+[node name="RightWing" type="ColorRect" parent="." unique_id=416607001]
+offset_left = 15.0
+offset_top = 5.0
+offset_right = 22.0
+offset_bottom = 15.0
+color = Color(0.2, 0.5, 0.9, 1)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=607431187]
+collision_mask = 8
+
+[node name="HitboxShape" type="CollisionShape2D" parent="Hitbox" unique_id=237963498]
+shape = SubResource("RectangleShape2D_hitbox")
